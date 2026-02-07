@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Rose Day 🌹</title>
+
+<style>
+body {
+margin: 0;
+height: 100vh;
+background: linear-gradient(135deg, #ffe6f0, #fff);
+font-family: Arial, cursive;
+text-align: center;
+overflow: hidden;
+}
+
+h1 {
+color: #e6005c;
+font-size: 40px;
+margin-top: 50px;
+}
+
+p {
+color: #b30047;
+font-size: 18px;
+}
+
+.rose {
+font-size: 120px;
+cursor: pointer;
+margin-top: 30px;
+transition: transform 0.3s;
+}
+
+.rose:hover {
+transform: scale(1.2);
+}
+
+.hidden {
+display: none;
+margin-top: 40px;
+}
+
+.name {
+font-size: 30px;
+color: #cc0066;
+letter-spacing: 6px;
+}
+
+.from {
+position: absolute;
+bottom: 20px;
+width: 100%;
+font-size: 16px;
+color: #990033;
+}
+
+.heart {
+position: absolute;
+font-size: 22px;
+animation: floatUp 5s linear infinite;
+color: #ff4d88;
+}
+
+@keyframes floatUp {
+0% { transform: translateY(0); opacity: 1; }
+100% { transform: translateY(-700px); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<h1>Happy Rose Day 🌹</h1>
+<p>Tap the rose 💖</p>
+
+<div class="rose" onclick="reveal()">🌹</div>
+
+<div id="content" class="hidden">
+<div class="name">
+🌹 🌹 S U H A N I 🌹 🌹
+</div>
+<p>You make every day bloom 💕</p>
+</div>
+
+<div class="from">— From Akshat 💌</div>
+
+<script>
+function reveal() {
+document.getElementById("content").style.display = "block";
+for (let i = 0; i < 20; i++) {
+createHeart();
+}
+}
+
+function createHeart() {
+const heart = document.createElement("div");
+heart.className = "heart";
+heart.innerHTML = "💗";
+heart.style.left = Math.random() * 100 + "vw";
+heart.style.bottom = "0px";
+document.body.appendChild(heart);
+
+setTimeout(() => {
+heart.remove();
+}, 5000);
+}
+</script>
+
+</body>
+</html>
